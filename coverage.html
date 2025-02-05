@@ -57,7 +57,7 @@
 				
 				<option value="file0">github.com/Kilemonn/Duplicate-File-Remover/argument-list/argument-list.go (100.0%)</option>
 				
-				<option value="file1">github.com/Kilemonn/Duplicate-File-Remover/files/files.go (65.1%)</option>
+				<option value="file1">github.com/Kilemonn/Duplicate-File-Remover/files/files.go (84.1%)</option>
 				
 				</select>
 			</div>
@@ -126,7 +126,7 @@ func MergeFileDirs(inputDirs []string, outputDir string, retainModifiedTime bool
 
 func mergeFileDir(hashes map[string]bool, inputDir string, outputDir string, retainModifiedTime bool) (err error) <span class="cov8" title="1">{
         dirs, err := os.ReadDir(inputDir)
-        if err != nil </span><span class="cov0" title="0">{
+        if err != nil </span><span class="cov8" title="1">{
                 fmt.Printf("Encountered error when reading directory [%s]. %s.\n", inputDir, err.Error())
                 return
         }</span>
@@ -171,7 +171,7 @@ func getOutputPath(dir string, file string) string <span class="cov8" title="1">
         if dot := strings.LastIndex(file, "."); dot != -1 </span><span class="cov8" title="1">{
                 ext = file[dot:]
                 prefix = file[:dot]
-        }</span> else<span class="cov0" title="0"> {
+        }</span> else<span class="cov8" title="1"> {
                 prefix = file
         }</span>
 
@@ -194,7 +194,7 @@ func retainModifiedTimeOfFile(dir fs.DirEntry, outputFile string) <span class="c
 
 func getContentHash(filePath string) (hash string, bytes []byte, err error) <span class="cov8" title="1">{
         bytes, err = os.ReadFile(filePath)
-        if err != nil </span><span class="cov0" title="0">{
+        if err != nil </span><span class="cov8" title="1">{
                 fmt.Printf("Failed to get content hash for file [%s].\n", filePath)
                 return
         }</span>
@@ -204,13 +204,13 @@ func getContentHash(filePath string) (hash string, bytes []byte, err error) <spa
         return</span>
 }
 
-func CreateOutputDirectory(outputDir string) (err error) <span class="cov0" title="0">{
+func CreateOutputDirectory(outputDir string) (err error) <span class="cov8" title="1">{
         dir, err := filepath.Abs(outputDir)
         if err != nil </span><span class="cov0" title="0">{
                 fmt.Printf("Failed to get absolute path of output directory [%s]. Error: %s.\n", outputDir, err.Error())
         }</span>
 
-        <span class="cov0" title="0">if !filepath.IsAbs(dir) </span><span class="cov0" title="0">{
+        <span class="cov8" title="1">if !filepath.IsAbs(dir) </span><span class="cov0" title="0">{
                 homeDir, err := os.UserHomeDir()
                 if err != nil </span><span class="cov0" title="0">{
                         fmt.Printf("Failed to retrieve home directory for current user. Error: [%s].\n", err.Error())
@@ -219,13 +219,13 @@ func CreateOutputDirectory(outputDir string) (err error) <span class="cov0" titl
                 <span class="cov0" title="0">dir = homeDir + dir</span>
         }
 
-        <span class="cov0" title="0">err = os.Mkdir(dir, DEFAULT_FILE_PERM)
+        <span class="cov8" title="1">err = os.Mkdir(dir, DEFAULT_FILE_PERM)
         if err != nil &amp;&amp; !errors.Is(err, os.ErrExist) </span><span class="cov0" title="0">{
                 fmt.Printf("Failed to create directory [%s]. Error: [%s].\n", outputDir, err.Error())
-        }</span> else<span class="cov0" title="0"> {
+        }</span> else<span class="cov8" title="1"> {
                 err = nil
         }</span>
-        <span class="cov0" title="0">return</span>
+        <span class="cov8" title="1">return</span>
 }
 </pre>
 		
